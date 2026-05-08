@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>WorkMate Pro | Job Explorer</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "inverse-primary": "#c3c0ff",
+                    "surface-container": "#f0ecf4",
+                    "error-container": "#ffdad6",
+                    "surface-variant": "#e5e1e9",
+                    "on-tertiary-container": "#f6853e",
+                    "surface-bright": "#fcf8ff",
+                    "on-primary": "#ffffff",
+                    "secondary-container": "#a6f2d1",
+                    "on-surface-variant": "#474651",
+                    "tertiary": "#401800",
+                    "on-secondary-fixed": "#002116",
+                    "surface-container-high": "#eae7ef",
+                    "on-tertiary-fixed": "#331200",
+                    "surface-container-low": "#f6f2fa",
+                    "primary": "#1a146b",
+                    "error": "#ba1a1a",
+                    "tertiary-container": "#622900",
+                    "surface": "#fcf8ff",
+                    "tertiary-fixed-dim": "#ffb68e",
+                    "tertiary-fixed": "#ffdbca",
+                    "secondary-fixed-dim": "#8bd6b6",
+                    "outline-variant": "#c8c5d3",
+                    "background": "#fcf8ff",
+                    "inverse-on-surface": "#f3eff7",
+                    "on-tertiary-fixed-variant": "#763300",
+                    "surface-dim": "#dcd9e0",
+                    "on-error": "#ffffff",
+                    "secondary-fixed": "#a6f2d1",
+                    "on-primary-fixed": "#100563",
+                    "surface-container-lowest": "#ffffff",
+                    "on-secondary-fixed-variant": "#00513b",
+                    "secondary": "#1b6b51",
+                    "inverse-surface": "#303036",
+                    "on-primary-container": "#9c9af4",
+                    "on-error-container": "#93000a",
+                    "outline": "#777682",
+                    "on-surface": "#1b1b21",
+                    "primary-container": "#312e81",
+                    "primary-fixed": "#e2dfff",
+                    "primary-fixed-dim": "#c3c0ff",
+                    "surface-tint": "#5654a8",
+                    "on-background": "#1b1b21",
+                    "on-secondary": "#ffffff",
+                    "on-secondary-container": "#237157",
+                    "on-primary-fixed-variant": "#3e3c8f",
+                    "surface-container-highest": "#e5e1e9",
+                    "on-tertiary": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "md": "1.5rem",
+                    "sm": "1rem",
+                    "container-max": "1440px",
+                    "lg": "2.5rem",
+                    "unit": "4px",
+                    "xl": "4rem",
+                    "gutter": "24px",
+                    "xs": "0.5rem"
+            },
+            "fontFamily": {
+                    "h3": ["Plus Jakarta Sans"],
+                    "body-md": ["Inter"],
+                    "stats-tabular": ["Inter"],
+                    "h1": ["Plus Jakarta Sans"],
+                    "body-sm": ["Inter"],
+                    "h2": ["Plus Jakarta Sans"],
+                    "body-lg": ["Inter"],
+                    "label-caps": ["Inter"]
+            },
+            "fontSize": {
+                    "h3": ["24px", {"lineHeight": "1.4", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "1.5", "letterSpacing": "0", "fontWeight": "400"}],
+                    "stats-tabular": ["16px", {"lineHeight": "1", "fontWeight": "500"}],
+                    "h1": ["40px", {"lineHeight": "1.2", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                    "body-sm": ["14px", {"lineHeight": "1.4", "letterSpacing": "0", "fontWeight": "400"}],
+                    "h2": ["30px", {"lineHeight": "1.3", "letterSpacing": "0.015em", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}],
+                    "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.08em", "fontWeight": "600"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #fcf8ff;
+            color: #1b1b21;
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="font-body-md text-on-surface">
+<!-- Side Navigation Rail -->
+<nav class="fixed left-0 top-0 h-full w-20 hover:w-64 transition-all duration-220 z-50 bg-surface dark:bg-inverse-surface flex flex-col py-md px-sm group overflow-hidden border-r border-outline-variant">
+<div class="mb-xl flex items-center px-xs overflow-hidden">
+<div class="min-w-[40px] h-10 bg-primary-container rounded flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined">work</span>
+</div>
+<div class="ml-md opacity-0 group-hover:opacity-100 transition-opacity duration-200 whitespace-nowrap">
+<h1 class="font-h3 text-h3 font-semibold text-primary">WorkMate Pro</h1>
+<p class="font-label-caps text-[10px] text-on-surface-variant">Career Intelligence</p>
+</div>
+</div>
+<div class="flex flex-col gap-sm flex-grow">
+<a class="flex items-center px-xs py-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors duration-200" href="index.html">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="ml-md opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">Dashboard</span>
+</a>
+<a class="flex items-center px-xs py-sm rounded-lg text-primary font-bold bg-surface-container-high" href="job_explorer_immersive_feed.html">
+<span class="material-symbols-outlined">work</span>
+<span class="ml-md opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">Explore Jobs</span>
+</a>
+<a class="flex items-center px-xs py-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors duration-200" href="tenders_analytical_mode.html">
+<span class="material-symbols-outlined">request_quote</span>
+<span class="ml-md opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">Tenders</span>
+</a>
+<a class="flex items-center px-xs py-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors duration-200" href="marketplace_editorial_grid.html">
+<span class="material-symbols-outlined">storefront</span>
+<span class="ml-md opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">Marketplace</span>
+</a>
+<a class="flex items-center px-xs py-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors duration-200" href="job_detail_split_focus.html">
+<span class="material-symbols-outlined">assignment_turned_in</span>
+<span class="ml-md opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">Applications</span>
+</a>
+</div>
+<div class="mt-auto border-t border-outline-variant pt-md">
+<a class="flex items-center px-xs py-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors duration-200" href="profile_editable_canvas.html">
+<span class="material-symbols-outlined">account_circle</span>
+<span class="ml-md opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">Profile</span>
+</a>
+</div>
+</nav>
+<!-- Top App Bar -->
+<header class="fixed top-0 right-0 left-20 z-40 h-16 bg-surface-bright flex justify-between items-center px-lg border-b border-outline-variant">
+<div class="flex items-center gap-md flex-1">
+<div class="relative w-full max-w-md group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="w-full bg-surface-container-low border-none border-b border-outline-variant focus:ring-0 focus:border-primary text-body-sm px-10 py-2 transition-all" placeholder="Search specialized roles..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-lg">
+<div class="flex items-center gap-md">
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">help</span>
+</button>
+</div>
+<div class="w-8 h-8 rounded-full bg-primary-container overflow-hidden ring-2 ring-surface">
+<img alt="User profile" class="w-full h-full object-cover" data-alt="A professional headshot of a business executive with a friendly expression. He is wearing a tailored navy blazer over a crisp white shirt, set against a softly blurred minimalist office background. The lighting is bright and clean, emphasizing a premium professional aesthetic with soft shadows and high-fidelity skin textures." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWnfrFRwA4wGkq7YgLuLHxwjDlV7jpf-nz-5PcbKRTsorfi5PWYvZdEbs86ZKn1WT8XhAtQpA0-ZI17CtBEdPbLttEG3zawHRZYOVGjaWMN6R-Avpozzg0Vmidm8GzSJ_fbRNzWYN7fz6OUyMMpnk4l4SjwiwiQkzKbqbjL8pZfkeWgBO6ssuJBBsriJz0heZbxOqiAHpzdfEJD8sZYm2ljP6kzOSJhoprGIJoEejKJDUbH5RWmqby0T79DhxgFhzme-KIADRArEU"/>
+</div>
+</div>
+</header>
+<!-- Right Intelligence Panel -->
+<aside class="fixed right-0 top-0 h-full w-80 z-30 bg-surface-container-low flex flex-col p-md border-l border-outline-variant mt-16 pb-24">
+<div class="mb-lg">
+<h2 class="font-label-caps text-label-caps text-on-surface-variant mb-md">Intelligence Panel</h2>
+<div class="space-y-sm">
+<div class="p-md bg-surface border border-outline-variant rounded-xl">
+<div class="flex items-center gap-sm mb-xs text-primary">
+<span class="material-symbols-outlined text-[20px]">lightbulb</span>
+<span class="font-label-caps">Recommendation</span>
+</div>
+<p class="text-body-sm leading-relaxed">Based on your recent search for 'Solidity Engineer', there are 3 new tenders matching your criteria.</p>
+</div>
+<div class="p-md bg-surface border border-outline-variant rounded-xl">
+<div class="flex items-center gap-sm mb-xs text-on-tertiary-container">
+<span class="material-symbols-outlined text-[20px]">analytics</span>
+<span class="font-label-caps">Insights</span>
+</div>
+<p class="text-body-sm leading-relaxed">Salary trends in Fintech are up 12% this quarter for your current skill profile.</p>
+</div>
+</div>
+</div>
+<div>
+<h2 class="font-label-caps text-label-caps text-on-surface-variant mb-md">Market History</h2>
+<div class="space-y-xs">
+<div class="flex items-center gap-sm py-xs group cursor-pointer">
+<span class="material-symbols-outlined text-outline text-[18px]">history</span>
+<span class="text-body-sm group-hover:text-primary transition-colors">VP of Engineering - $240k</span>
+</div>
+<div class="flex items-center gap-sm py-xs group cursor-pointer">
+<span class="material-symbols-outlined text-outline text-[18px]">history</span>
+<span class="text-body-sm group-hover:text-primary transition-colors">Blockchain Architect - $190k</span>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content: Job Feed -->
+<main class="ml-20 mr-80 pt-16 min-h-screen bg-background">
+<div class="max-w-3xl mx-auto py-lg px-md">
+<header class="mb-xl text-center">
+<h1 class="font-h1 text-h1 text-primary mb-xs">Job Explorer</h1>
+<p class="text-body-lg text-on-surface-variant">Curated career opportunities tailored to your Intelligence Profile.</p>
+</header>
+<!-- Continuous Feed -->
+<div class="space-y-lg">
+<!-- Job Card 1 -->
+<article class="bg-surface border border-outline-variant rounded-xl overflow-hidden group hover:border-primary transition-all duration-200">
+<div class="p-lg">
+<div class="flex justify-between items-start mb-md">
+<div class="flex items-center gap-md">
+<div class="w-12 h-12 bg-surface-container rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">domain</span>
+</div>
+<div>
+<h2 class="font-h2 text-h2 text-on-surface leading-none mb-1">Principal Systems Architect</h2>
+<p class="text-body-md text-on-surface-variant font-medium">NeuraLink Systems • San Francisco, CA</p>
+</div>
+</div>
+<div class="flex flex-col items-end">
+<span class="bg-secondary-container text-on-secondary-container px-sm py-1 rounded-full text-label-caps">98% MATCH</span>
+<span class="text-stats-tabular text-body-lg text-primary mt-xs">$220k - $310k</span>
+</div>
+</div>
+<div class="bg-surface-container-low p-md rounded-lg border-l-4 border-primary mb-md">
+<p class="text-body-sm italic text-on-surface">
+<span class="font-bold text-primary not-italic">Why this matches you:</span> 
+                                Your experience with distributed ledger systems and 8+ years of C++ leadership align perfectly with their upcoming infrastructure overhaul.
+                            </p>
+</div>
+<div class="flex flex-wrap gap-xs mb-lg">
+<span class="bg-surface-container-high px-sm py-1 rounded text-label-caps">Rust</span>
+<span class="bg-surface-container-high px-sm py-1 rounded text-label-caps">Distributed Systems</span>
+<span class="bg-surface-container-high px-sm py-1 rounded text-label-caps">Leadership</span>
+<span class="bg-surface-container-high px-sm py-1 rounded text-label-caps">Hybrid</span>
+</div>
+<div class="flex items-center justify-between border-t border-outline-variant pt-lg">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-outline">schedule</span>
+<span class="text-body-sm text-outline">Posted 2 hours ago</span>
+</div>
+<div class="flex gap-md">
+<button class="px-lg py-sm text-primary font-bold hover:bg-surface-container-high transition-colors rounded-lg">Save</button>
+<button class="bg-primary-container text-on-primary px-xl py-sm rounded-lg font-bold hover:opacity-90 active:scale-95 transition-all">Apply Now</button>
+</div>
+</div>
+</div>
+</article>
+<!-- Job Card 2 -->
+<article class="bg-surface border border-outline-variant rounded-xl overflow-hidden group hover:border-primary transition-all duration-200">
+<div class="p-lg">
+<div class="flex justify-between items-start mb-md">
+<div class="flex items-center gap-md">
+<div class="w-12 h-12 bg-surface-container rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">rocket_launch</span>
+</div>
+<div>
+<h2 class="font-h2 text-h2 text-on-surface leading-none mb-1">Director of Product AI</h2>
+<p class="text-body-md text-on-surface-variant font-medium">Aether Intelligence • London, UK (Remote)</p>
+</div>
+</div>
+<div class="flex flex-col items-end">
+<span class="bg-secondary-container text-on-secondary-container px-sm py-1 rounded-full text-label-caps">94% MATCH</span>
+<span class="text-stats-tabular text-body-lg text-primary mt-xs">$180k - $250k</span>
+</div>
+</div>
+<div class="bg-surface-container-low p-md rounded-lg border-l-4 border-primary mb-md">
+<p class="text-body-sm italic text-on-surface">
+<span class="font-bold text-primary not-italic">Why this matches you:</span> 
+                                Your recent certification in LLM architecture and previous role at DeepMind make you a top-tier candidate for this strategic position.
+                            </p>
+</div>
+<div class="flex flex-wrap gap-xs mb-lg">
+<span class="bg-surface-container-high px-sm py-1 rounded text-label-caps">LLMs</span>
+<span class="bg-surface-container-high px-sm py-1 rounded text-label-caps">Product Strategy</span>
+<span class="bg-surface-container-high px-sm py-1 rounded text-label-caps">Scaling</span>
+</div>
+<div class="flex items-center justify-between border-t border-outline-variant pt-lg">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-outline">schedule</span>
+<span class="text-body-sm text-outline">Posted 1 day ago</span>
+</div>
+<div class="flex gap-md">
+<button class="px-lg py-sm text-primary font-bold hover:bg-surface-container-high transition-colors rounded-lg">Save</button>
+<button class="bg-primary-container text-on-primary px-xl py-sm rounded-lg font-bold hover:opacity-90 active:scale-95 transition-all">Apply Now</button>
+</div>
+</div>
+</div>
+</article>
+<!-- Job Card 3 (Editorial Style Image Card) -->
+<article class="bg-surface border border-outline-variant rounded-xl overflow-hidden group hover:border-primary transition-all duration-200">
+<div class="h-48 w-full relative overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A high-end, contemporary office interior featuring floor-to-ceiling glass windows overlooking a blurred city skyline at dusk. The workspace is filled with sleek, minimal furniture and warm, recessed lighting that creates an atmosphere of sophisticated professional luxury. The overall tone is calm, expensive, and modern." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB5AlVczLiuG2-WtAVWsJ2iN3JC8UVYCpfTghjJIi9E6myAtAtuEsR0FXRD7rpQ53ECoougu1Xwl3UbWNVVUa9UEUEdb6lu-4r9jN0BHhcjWqD7_H0c_5jePvL8gwX2lWxkjHMBXFEaBVjIouqFLSywcd8uQTMdzQlG1uXA-6q87gBFgc8IGemmZc0RFbYxPWgKHQUTKWMvWMZu3i3dHl7qXLX5MrQCahFzbLvzlk6We6qsdz4PgNC3CIVvfHJUbuqzQmAx9hdAETI"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+<div class="absolute bottom-4 left-6">
+<span class="text-white font-label-caps bg-primary/80 px-sm py-1 rounded">HOT OPPORTUNITY</span>
+</div>
+</div>
+<div class="p-lg">
+<div class="flex justify-between items-start mb-md">
+<div class="flex items-center gap-md">
+<div class="w-12 h-12 bg-surface-container rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">account_balance</span>
+</div>
+<div>
+<h2 class="font-h2 text-h2 text-on-surface leading-none mb-1">Head of Quantitative Research</h2>
+<p class="text-body-md text-on-surface-variant font-medium">Bancroft Global • New York, NY</p>
+</div>
+</div>
+<div class="flex flex-col items-end">
+<span class="bg-secondary-container text-on-secondary-container px-sm py-1 rounded-full text-label-caps">92% MATCH</span>
+<span class="text-stats-tabular text-body-lg text-primary mt-xs">$350k+</span>
+</div>
+</div>
+<div class="bg-surface-container-low p-md rounded-lg border-l-4 border-primary mb-md">
+<p class="text-body-sm italic text-on-surface">
+<span class="font-bold text-primary not-italic">Why this matches you:</span> 
+                                Their requirement for high-frequency trading expertise and Python mastery aligns with your track record of delivering 15% alpha growth.
+                            </p>
+</div>
+<div class="flex items-center justify-between border-t border-outline-variant pt-lg">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-outline">schedule</span>
+<span class="text-body-sm text-outline">Posted 5 hours ago</span>
+</div>
+<div class="flex gap-md">
+<button class="px-lg py-sm text-primary font-bold hover:bg-surface-container-high transition-colors rounded-lg">Save</button>
+<button class="bg-primary-container text-on-primary px-xl py-sm rounded-lg font-bold hover:opacity-90 active:scale-95 transition-all">Apply Now</button>
+</div>
+</div>
+</div>
+</article>
+</div>
+</div>
+</main>
+<!-- Contextual FAB - Restricted to Dashboard/Main flows -->
+<button class="fixed bottom-8 right-88 z-50 bg-primary-container text-on-primary p-md rounded-full shadow-lg hover:scale-105 active:scale-95 transition-transform flex items-center gap-sm">
+<span class="material-symbols-outlined">auto_awesome</span>
+<span class="font-bold">AI Optimize Resume</span>
+</button>
+</body></html>
